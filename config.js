@@ -9,7 +9,7 @@ window.AI_OFFICE_CONFIG = {
   GOOGLE_CLIENT_ID: "339393073614-26p54ghekcj94sp5kq3l87hld7tps1lr.apps.googleusercontent.com",
 
   // Render 에 올린 중계 서버 주소 (끝에 / 없이)
-  RELAY_BASE_URL: "https://ai-office-relay.onrender.com",
+  RELAY_BASE_URL: "https://ai-office-relay-vz4k.onrender.com",
 
   // 로컬 미리보기(dev_server.py)에서만 true 로 바뀝니다. 배포본은 false.
   DEV_MODE: false,
