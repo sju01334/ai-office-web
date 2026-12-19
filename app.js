@@ -52,6 +52,7 @@
     mode: "single",
     turns: normalizeTurns(Number(sessionStorage.getItem(TURNS_KEY)) || cfg.DEFAULT_MEETING_TURNS),
     items: new Map(),
+    room: null,
     hidden: new Set(readHidden()),
     seenReplies: new Set(),
     replyCards: [],
@@ -552,17 +553,58 @@
     return html;
   }
 
+  var ROOMS = ["공모전", "영상제작", "요가SNS", "부업", "기타"];
+
+  function roomOf(item) {
+    var text = String(item.topic || item.message || "");
+    for (var i = 0; i < ROOMS.length; i++) {
+      if (text.indexOf("[" + ROOMS[i] + "]") >= 0) return ROOMS[i];
+    }
+    return "기타";
+  }
+
+  function renderRooms(items) {
+    var groups = {};
+    ROOMS.forEach(function (r) { groups[r] = []; });
+    items.forEach(function (item) { groups[roomOf(item)].push(item); });
+    var html = '<div class="room-list">';
+    ROOMS.forEach(function (r) {
+      var list = groups[r];
+      var last = list.length ? list[list.length - 1] : null;
+      var preview = last ? String(last.reply || last.topic || last.message || "").slice(0, 60) : "아직 대화가 없어요";
+      html +=
+        '<button type="button" class="room-card" data-room="' + r + '">' +
+        '<span class="room-name">' + r + '</span>' +
+        '<span class="room-count">' + list.length + '건</span>' +
+        '<span class="room-preview">' + esc(preview) + '</span>' +
+        "</button>";
+    });
+    html += "</div>";
+    return html;
+  }
+
   function renderChat() {
     var log = $("chatLog");
     if (!log) return;
     var nearBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 90;
-    var items = Array.from(state.items.values())
+    var all = Array.from(state.items.values())
       .filter(function (item) {
         return !state.hidden.has(item.id);
       })
       .sort(compareItems);
+    if (!state.room) {
+      log.innerHTML = renderRooms(all);
+      var restore0 = $("restoreChat");
+      if (restore0) restore0.disabled = state.hidden.size === 0;
+      return;
+    }
+    var items = all.filter(function (item) { return roomOf(item) === state.room; });
 
     var parts = [];
+    parts.push(
+      '<div class="room-head"><button type="button" class="btn ghost tiny" data-action="back">← 방 목록</button>' +
+      '<strong>' + esc(state.room) + "</strong></div>"
+    );
     if (state.hidden.size) {
       parts.push(
         '<div class="cleared-banner">정리한 메시지 ' + state.hidden.size +
@@ -811,6 +853,10 @@
     $("chatLog").addEventListener("click", function (event) {
       var trigger = event.target.closest("[data-action='restore']");
       if (trigger) restoreChat();
+      var back = event.target.closest("[data-action='back']");
+      if (back) { state.room = null; renderChat(); }
+      var card = event.target.closest("[data-room]");
+      if (card) { state.room = card.dataset.room; renderChat(); scrollToBottom(); }
     });
 
     document.addEventListener("visibilitychange", function () {

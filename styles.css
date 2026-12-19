@@ -986,3 +986,21 @@ textarea:focus {
     box-shadow: 0 0 60px rgba(23, 24, 28, 0.06);
   }
 }
+
+/* 주제별 방 목록 */
+.room-list{display:flex;flex-direction:column;gap:10px;padding:12px}
+.room-card{display:flex;flex-wrap:wrap;gap:6px;align-items:center;text-align:left;background:#fff;border:1px solid #e5e5e5;border-radius:16px;padding:14px 16px;cursor:pointer;width:100%}
+.room-name{font-weight:700;font-size:16px}
+.room-count{color:#888;font-size:13px}
+.room-preview{flex-basis:100%;color:#666;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.room-head{display:flex;gap:10px;align-items:center;padding:10px 12px}
+
+/* 방 목록 디자인 다듬기 */
+.room-list{gap:0;padding:4px 0}
+.room-card{border:none;border-bottom:1px solid #f0f0f0;border-radius:0;padding:16px 18px;background:#fff}
+.room-card:active{background:#f7f7f8}
+.room-name{font-size:15px;font-weight:600;color:#111}
+.room-count{background:#007AFF;color:#fff;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:600}
+.room-preview{color:#8a8a8e;font-size:13px;margin-top:2px}
+.room-head{border-bottom:1px solid #f0f0f0;background:#fff}
+.room-head strong{font-size:16px}
